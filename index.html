@@ -1,1141 +1,712 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta name="theme-color" content="#0f766e">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Biblioteca AP Admin">
-    <title>Biblioteca Sanitaria AP — Modo Administrador (Editable)</title>
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Sanitaria AP — UGC La Roca</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            sas: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a'
             }
+          }
         }
-    </script>
-
-    <style>
-        /* Desplazamiento horizontal limpio en móviles para pills */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* Animaciones suaves */
-        @keyframes modalPop {
-            from { opacity: 0; transform: translateY(14px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .animate-modal {
-            animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-card {
-            animation: fadeInUp 0.22s ease-out forwards;
-        }
-
-        /* Textura sutil para la cabecera Hero */
-        .hero-dots {
-            background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-            background-size: 22px 22px;
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
-
-    <!-- ========================================================= -->
-    <!-- 1. CABECERA HERO (MODO ADMINISTRADOR / EDITABLE)          -->
-    <!-- ========================================================= -->
-    <header class="relative bg-gradient-to-br from-slate-900 via-teal-800 to-emerald-700 text-white shadow-lg overflow-hidden">
-        <div class="absolute inset-0 hero-dots opacity-40 pointer-events-none"></div>
-        <div class="absolute -top-24 -right-24 w-80 h-80 bg-emerald-300/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-teal-300/15 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="relative max-w-6xl mx-auto px-4 pt-6 pb-7 sm:pt-8 sm:pb-9">
-            <!-- Identidad y badge de Modo Administrador -->
-            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-inner shrink-0">
-                        <i data-lucide="stethoscope" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">Biblioteca Sanitaria AP</h1>
-                        <p class="text-xs sm:text-sm text-teal-50/90 mt-0.5 font-medium">UGC La Roca · Modo Administrador (Editable)</p>
-                    </div>
-                </div>
-
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400/20 backdrop-blur-md border border-amber-300/35 text-[11px] font-bold text-amber-100 tracking-wide shrink-0">
-                    <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-300"></i>
-                    Modo Admin · Local
-                </span>
-            </div>
-
-            <!-- Aviso discreto sobre almacenamiento local -->
-            <div class="mb-5 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2.5 flex items-start sm:items-center gap-2.5 text-[11px] sm:text-xs text-teal-50/95">
-                <i data-lucide="info" class="w-4 h-4 text-emerald-300 shrink-0 mt-0.5 sm:mt-0"></i>
-                <p class="leading-relaxed">
-                    Los cambios que realices se guardan <strong>localmente en este navegador</strong> (<code class="bg-black/20 px-1.5 py-0.5 rounded text-[10px]">localStorage</code>). Usa <strong>Exportar JSON</strong> para guardar una copia de seguridad o actualizar el código del <code class="bg-black/20 px-1.5 py-0.5 rounded text-[10px]">index.html</code> público en GitHub.
-                </p>
-            </div>
-
-            <!-- 2. KPIs INTERACTIVOS (5 indicadores) -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 mb-5">
-                <button type="button" onclick="selectCategory('Todas')" class="text-left bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-3 flex items-center gap-3 transition">
-                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                        <i data-lucide="library" class="w-4 h-4 text-white"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <p id="kpiTotal" class="text-lg sm:text-xl font-extrabold leading-none">0</p>
-                        <p class="text-[11px] text-teal-100 font-medium mt-1 truncate">Total recursos</p>
-                    </div>
-                </button>
-
-                <button type="button" onclick="selectCategory('Protocolos / Cronicidad')" class="text-left bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-3 flex items-center gap-3 transition">
-                    <div class="w-9 h-9 rounded-xl bg-teal-400/25 flex items-center justify-center shrink-0">
-                        <i data-lucide="activity" class="w-4 h-4 text-teal-100"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <p id="kpiProtocols" class="text-lg sm:text-xl font-extrabold leading-none">0</p>
-                        <p class="text-[11px] text-teal-100 font-medium mt-1 truncate">Protocolos</p>
-                    </div>
-                </button>
-
-                <button type="button" onclick="selectCategory('Cuidados / Enfermería')" class="text-left bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-3 flex items-center gap-3 transition">
-                    <div class="w-9 h-9 rounded-xl bg-sky-400/25 flex items-center justify-center shrink-0">
-                        <i data-lucide="heart-pulse" class="w-4 h-4 text-sky-100"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <p id="kpiCare" class="text-lg sm:text-xl font-extrabold leading-none">0</p>
-                        <p class="text-[11px] text-teal-100 font-medium mt-1 truncate">Cuidados / Enf.</p>
-                    </div>
-                </button>
-
-                <button type="button" onclick="selectCategory('Derivación')" class="text-left bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-3 flex items-center gap-3 transition">
-                    <div class="w-9 h-9 rounded-xl bg-indigo-400/25 flex items-center justify-center shrink-0">
-                        <i data-lucide="git-fork" class="w-4 h-4 text-indigo-100"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <p id="kpiDerivation" class="text-lg sm:text-xl font-extrabold leading-none">0</p>
-                        <p class="text-[11px] text-teal-100 font-medium mt-1 truncate">Derivación</p>
-                    </div>
-                </button>
-
-                <button type="button" onclick="selectCategory('Favoritos')" class="col-span-2 sm:col-span-1 text-left bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-3 flex items-center gap-3 transition">
-                    <div class="w-9 h-9 rounded-xl bg-amber-400/30 flex items-center justify-center shrink-0">
-                        <i data-lucide="star" class="w-4 h-4 text-amber-200 fill-amber-200"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <p id="kpiFavs" class="text-lg sm:text-xl font-extrabold leading-none">0</p>
-                        <p class="text-[11px] text-teal-100 font-medium mt-1 truncate">Favoritos</p>
-                    </div>
-                </button>
-            </div>
-
-            <!-- 3. BUSCADOR EN TIEMPO REAL -->
-            <div class="relative max-w-3xl">
-                <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Buscar por título, categoría, etiquetas o pasos clave (ej. CCP, PICC, Diraya)..."
-                    class="w-full pl-12 pr-12 py-3.5 bg-white text-slate-800 placeholder-slate-400 rounded-2xl shadow-lg text-sm sm:text-base font-medium focus:outline-none focus:ring-4 focus:ring-emerald-300/40 transition"
-                    oninput="renderResources()"
-                    aria-label="Buscar recursos sanitarios"
-                >
-                <button
-                    type="button"
-                    id="clearSearchBtn"
-                    onclick="clearSearch()"
-                    title="Limpiar búsqueda"
-                    class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 p-1.5 rounded-xl transition"
-                >
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
+  <!-- Cabecera Hero -->
+  <header class="bg-gradient-to-br from-slate-900 via-sky-900 to-teal-800 text-white border-b border-teal-700/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-teal-100">
+            <span>Servicio Andaluz de Salud</span>
+            <span class="opacity-60">•</span>
+            <span class="inline-flex items-center gap-1.5 text-sky-200 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-300"></span>
+              Modo consulta
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+            Biblioteca Sanitaria AP
+          </h1>
+          <p class="text-sm sm:text-base text-sky-100/90 font-medium">
+            UGC La Roca · Distrito Sanitario Málaga-Valle del Guadalhorce
+          </p>
         </div>
-    </header>
 
-    <!-- ========================================================= -->
-    <!-- BARRA DE HERRAMIENTAS DE ADMINISTRACIÓN                   -->
-    <!-- ========================================================= -->
-    <div class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                <button type="button" onclick="openFormModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-teal-700 hover:bg-teal-800 active:scale-95 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
-                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                    Añadir recurso
-                </button>
-
-                <button type="button" onclick="exportJSON()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl border border-slate-200 transition">
-                    <i data-lucide="download" class="w-4 h-4 text-teal-700"></i>
-                    Exportar JSON
-                </button>
-
-                <button type="button" onclick="triggerImportJSON()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl border border-slate-200 transition">
-                    <i data-lucide="upload" class="w-4 h-4 text-sky-700"></i>
-                    Importar JSON
-                </button>
-                <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" onchange="handleImportJSON(event)">
-            </div>
-
-            <button type="button" onclick="openResetConfirm()" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-700 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-rose-200 transition">
-                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                Restablecer base
+        <!-- Buscador en tiempo real -->
+        <div class="w-full lg:w-96">
+          <label for="searchInput" class="sr-only">Buscar protocolos, etiquetas, resumen o checklist</label>
+          <div class="relative">
+            <svg class="w-5 h-5 text-sky-200/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.35-4.35" stroke-linecap="round" />
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Buscar título, etiqueta, checklist..."
+              class="w-full pl-11 pr-10 py-3 rounded-xl bg-white/15 hover:bg-white/20 focus:bg-white text-white focus:text-slate-900 placeholder:text-sky-100/75 focus:placeholder:text-slate-400 border border-white/25 focus:border-white outline-none transition text-sm"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              title="Limpiar búsqueda"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-sky-100 hover:bg-white/20 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" />
+              </svg>
             </button>
+          </div>
         </div>
+      </div>
+
+      <!-- KPIs Interactivos -->
+      <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mt-8"></div>
+    </div>
+  </header>
+
+  <!-- Acceso rápido a Portales Oficiales -->
+  <section aria-label="Portales Oficiales" class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center gap-2 sm:gap-3">
+      <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">Portales Oficiales:</span>
+      <a href="https://www.andavac.es/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 border border-slate-200 hover:border-teal-200 transition">
+        Andavac
+        <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/profesionales/sistemas-de-informacion/diraya" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 border border-slate-200 hover:border-teal-200 transition">
+        Diraya / Dirayabierto
+        <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/ciudadania/clicsalud" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 border border-slate-200 hover:border-teal-200 transition">
+        ClicSalud+
+        <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/ciudadania/salud-responde" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-800 border border-slate-200 hover:border-teal-200 transition">
+        Salud Responde / SAS
+        <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Filtros en pills + Contador -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div id="categoryPills" class="flex flex-wrap items-center gap-2"></div>
+      <p id="resultsCounter" class="text-sm font-medium text-slate-500 shrink-0"></p>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- CONTENIDO PRINCIPAL                                       -->
-    <!-- ========================================================= -->
-    <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 flex-1 w-full space-y-8">
+    <!-- Grid de tarjetas -->
+    <div id="resourcesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
 
-        <!-- 4. PORTALES OFICIALES / PÁGINAS DE INTERÉS -->
-        <section aria-labelledby="portales-heading">
-            <div class="flex items-center gap-2.5 mb-3.5">
-                <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-                    <i data-lucide="compass" class="w-4 h-4"></i>
-                </div>
-                <div>
-                    <h2 id="portales-heading" class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Portales oficiales y páginas de interés</h2>
-                    <p class="text-[11px] sm:text-xs text-slate-500">Accesos rápidos del Servicio Andaluz de Salud</p>
-                </div>
-            </div>
-
-            <div id="quickLinksContainer" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <!-- Generado dinámicamente -->
-            </div>
-        </section>
-
-        <!-- 5. FILTROS EN FORMATO PILLS -->
-        <section aria-label="Filtros por categoría" class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
-                        <i data-lucide="folder-open" class="w-4 h-4"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Catálogo editable de recursos</h2>
-                        <p class="text-[11px] sm:text-xs text-slate-500">Crea, edita o elimina fichas y exporta tu copia en JSON</p>
-                    </div>
-                </div>
-                <span id="resultsCount" class="text-xs font-bold text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-full shrink-0">0 recursos</span>
-            </div>
-
-            <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 pt-0.5">
-                <!-- Generado dinámicamente -->
-            </div>
-        </section>
-
-        <!-- 6. GRID DE TARJETAS DE RECURSOS -->
-        <section aria-label="Listado de recursos">
-            <div id="resourcesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                <!-- Generado dinámicamente -->
-            </div>
-
-            <!-- Estado vacío -->
-            <div id="emptyState" class="hidden bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center">
-                <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-                    <i data-lucide="search-x" class="w-7 h-7"></i>
-                </div>
-                <h3 id="emptyTitle" class="text-base font-bold text-slate-800 mb-1">No se encontraron recursos</h3>
-                <p id="emptyDesc" class="text-xs sm:text-sm text-slate-500 mb-4 max-w-sm mx-auto">Prueba con otras palabras clave o añade un nuevo recurso.</p>
-                <div class="flex flex-wrap items-center justify-center gap-2">
-                    <button type="button" onclick="resetFilters()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-4 py-2.5 rounded-xl transition">
-                        Ver todos
-                    </button>
-                    <button type="button" onclick="openFormModal()" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
-                        Añadir recurso
-                    </button>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- PIE DE PÁGINA -->
-    <footer class="mt-10 border-t border-slate-200 bg-white py-5 px-4">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
-            <div class="flex items-center gap-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-teal-600 shrink-0"></i>
-                <span>Biblioteca Sanitaria AP · UGC La Roca (SAS, Andalucía) · Modo Administrador.</span>
-            </div>
-            <p class="text-[11px] text-slate-400">Almacenamiento local sin servidor. No introducir datos personales de pacientes.</p>
-        </div>
-    </footer>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 1: CREAR / EDITAR RECURSO                           -->
-    <!-- ========================================================= -->
-    <div id="formModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
-        <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-modal max-h-[92vh] flex flex-col">
-            <div class="px-5 py-4 bg-gradient-to-r from-teal-700 to-emerald-700 text-white flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-2.5">
-                    <i data-lucide="file-edit" class="w-5 h-5"></i>
-                    <h3 id="formModalTitle" class="text-base sm:text-lg font-extrabold">Añadir nuevo recurso</h3>
-                </div>
-                <button type="button" onclick="closeFormModal()" aria-label="Cerrar formulario" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <form id="resourceForm" onsubmit="saveResource(event)" class="p-5 space-y-4 overflow-y-auto flex-1">
-                <input type="hidden" id="fieldId">
-
-                <div>
-                    <label for="fieldTitle" class="block text-xs font-bold text-slate-700 mb-1.5">Título del recurso <span class="text-rose-500">*</span></label>
-                    <input type="text" id="fieldTitle" required placeholder="Ej. Algoritmo de seguimiento al paciente crónico complejo"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label for="fieldCategory" class="block text-xs font-bold text-slate-700 mb-1.5">Categoría <span class="text-rose-500">*</span></label>
-                        <select id="fieldCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
-                            <option value="Protocolos / Cronicidad">Protocolos / Cronicidad</option>
-                            <option value="Cuidados / Enfermería">Cuidados / Enfermería</option>
-                            <option value="Derivación">Derivación</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="fieldVersion" class="block text-xs font-bold text-slate-700 mb-1.5">Versión / Fecha</label>
-                        <input type="text" id="fieldVersion" placeholder="Ej. V1 — 31/03/2025"
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="fieldUrl" class="block text-xs font-bold text-slate-700 mb-1.5">Enlace PDF / Google Drive (opcional)</label>
-                    <input type="url" id="fieldUrl" placeholder="https://drive.google.com/file/d/..."
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
-                    <p class="text-[11px] text-slate-400 mt-1">Si lo dejas vacío, la tarjeta aparecerá como "PDF pendiente".</p>
-                </div>
-
-                <div>
-                    <label for="fieldTags" class="block text-xs font-bold text-slate-700 mb-1.5">Etiquetas (separadas por comas)</label>
-                    <input type="text" id="fieldTags" placeholder="Ej. CCP, Telecuidados, Diraya, SAS"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
-                </div>
-
-                <div>
-                    <label for="fieldSteps" class="block text-xs font-bold text-slate-700 mb-1.5">Pasos clave (uno por línea)</label>
-                    <textarea id="fieldSteps" rows="5" placeholder="Escribe cada paso o criterio en una línea nueva..."
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 leading-relaxed"></textarea>
-                </div>
-
-                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
-                    <button type="button" onclick="closeFormModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
-                        Cancelar
-                    </button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-sm transition inline-flex items-center gap-1.5">
-                        <i data-lucide="save" class="w-4 h-4"></i>
-                        Guardar recurso
-                    </button>
-                </div>
-            </form>
-        </div>
+    <!-- Estado vacío -->
+    <div id="emptyState" class="hidden bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center space-y-3">
+      <p class="text-base font-semibold text-slate-800">No se han encontrado recursos</p>
+      <p class="text-sm text-slate-500">Prueba con otro término de búsqueda o selecciona otra categoría.</p>
+      <button id="resetFiltersBtn" type="button" class="inline-flex items-center px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-medium hover:bg-teal-800 transition">
+        Ver todos los recursos
+      </button>
     </div>
+  </main>
 
-    <!-- ========================================================= -->
-    <!-- MODAL 2: VISTA PREVIA / FICHA COMPLETA                    -->
-    <!-- ========================================================= -->
-    <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="prevTitle">
-        <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-modal max-h-[90vh] flex flex-col">
-            <div id="prevHeaderBg" class="px-5 pt-5 pb-4 text-white relative shrink-0">
-                <button type="button" onclick="closePreview()" aria-label="Cerrar vista previa" class="absolute top-4 right-4 text-white/85 hover:text-white bg-white/15 hover:bg-white/25 p-2 rounded-xl transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-                <div class="flex items-center gap-2 mb-2 flex-wrap pr-10">
-                    <span id="prevCategoryBadge" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/25">
-                        Categoría
-                    </span>
-                    <span id="prevVersionBadge" class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-black/20">
-                        Versión
-                    </span>
-                </div>
-                <h3 id="prevTitle" class="text-lg sm:text-xl font-extrabold leading-snug pr-8">Título</h3>
-            </div>
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Biblioteca Sanitaria AP — UGC La Roca · Distrito Sanitario Málaga-Valle del Guadalhorce</span>
+      <span>Tus favoritos se guardan solo en tu navegador</span>
+    </div>
+  </footer>
 
-            <div class="p-5 space-y-5 overflow-y-auto flex-1">
-                <div id="prevStepsWrapper" class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
-                    <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                        <i data-lucide="check-square" class="w-4 h-4 text-teal-600"></i> Pasos clave
-                    </h4>
-                    <ol id="prevStepsList" class="space-y-3"></ol>
-                </div>
-
-                <div>
-                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                        <i data-lucide="tag" class="w-3.5 h-3.5"></i> Etiquetas
-                    </h4>
-                    <div id="prevTagsContainer" class="flex flex-wrap gap-1.5"></div>
-                </div>
-
-                <div id="prevPendingAlert" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-start gap-2.5">
-                    <i data-lucide="clock" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-                    <p class="text-xs text-amber-800 leading-relaxed">
-                        <strong>Documento pendiente de enlazar.</strong> Pulsa <em>Editar</em> en la tarjeta cuando tengas la URL del PDF en Google Drive.
-                    </p>
-                </div>
-            </div>
-
-            <div class="px-5 py-4 border-t border-slate-100 bg-slate-50 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
-                <div class="flex items-center gap-2">
-                    <button type="button" id="prevFavBtn" class="px-3.5 py-2.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 active:scale-95">
-                        <i data-lucide="star" class="w-4 h-4"></i>
-                        <span id="prevFavText">Favorito</span>
-                    </button>
-                    <button type="button" id="prevEditBtn" class="px-3.5 py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5 active:scale-95">
-                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                        Editar
-                    </button>
-                </div>
-
-                <a id="prevExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-md items-center gap-2 transition active:scale-95">
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                    Abrir PDF en Drive
-                </a>
-
-                <button type="button" id="prevCloseSecondary" onclick="closePreview()" class="hidden px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-200 hover:bg-slate-300 transition">
-                    Cerrar
-                </button>
-            </div>
+  <!-- Modal Vista completa / Checklist -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl my-8 overflow-hidden">
+      <div class="flex items-start justify-between gap-4 px-6 py-5 bg-slate-50 border-b border-slate-200">
+        <div class="space-y-1.5">
+          <span id="detailCategory" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border"></span>
+          <h2 id="detailTitle" class="text-xl font-bold text-slate-900 leading-snug"></h2>
         </div>
-    </div>
+        <button id="closeDetailBtn" type="button" aria-label="Cerrar ficha" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200/70 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6l12 12" stroke-linecap="round"/></svg>
+        </button>
+      </div>
 
-    <!-- ========================================================= -->
-    <!-- MODAL 3: CONFIRMACIÓN PERSONALIZADA (SIN confirm())       -->
-    <!-- ========================================================= -->
-    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 animate-modal text-center space-y-4">
-            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
-                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
-            </div>
-            <div>
-                <h3 id="confirmTitle" class="text-base font-extrabold text-slate-900 mb-1">¿Confirmar acción?</h3>
-                <p id="confirmMessage" class="text-xs sm:text-sm text-slate-600 leading-relaxed">Esta acción no se puede deshacer.</p>
-            </div>
-            <div class="flex items-center justify-center gap-2.5 pt-1">
-                <button type="button" onclick="closeConfirmModal()" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-                    Cancelar
-                </button>
-                <button type="button" id="confirmAcceptBtn" class="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition">
-                    Sí, confirmar
-                </button>
-            </div>
+      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <div id="detailTags" class="flex flex-wrap gap-1.5"></div>
+
+        <div class="space-y-1.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Resumen</h3>
+          <p id="detailSummary" class="text-sm text-slate-700 leading-relaxed"></p>
         </div>
+
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Checklist operativo</h3>
+          <ul id="detailChecklist" class="space-y-2"></ul>
+        </div>
+
+        <div id="detailLinks" class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200"></div>
+      </div>
     </div>
+  </div>
 
-    <!-- TOAST DE NOTIFICACIÓN -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
-        <i id="toastIcon" data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-        <span id="toastMsg">Acción completada</span>
-    </div>
+  <!-- Toast discreto -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
 
-    <!-- ========================================================= -->
-    <!-- LÓGICA JAVASCRIPT VANILLA (ADMIN + LOCALSTORAGE)          -->
-    <!-- ========================================================= -->
-    <script>
-        const STORAGE_KEY = 'biblioteca_ap_ugclaroca_admin_resources_v1';
+  <script>
+    const FAVS_KEY = 'biblioteca_ap_la_roca_favoritos_consulta_v1';
 
-        const CATEGORY_META = {
-            'Todas': {
-                icon: 'layout-grid',
-                pillActive: 'bg-slate-900 text-white border-slate-900',
-                bar: 'bg-slate-600',
-                softBg: 'bg-slate-100',
-                text: 'text-slate-700',
-                border: 'border-slate-200',
-                headerBg: 'bg-gradient-to-br from-slate-700 to-slate-900'
-            },
-            'Protocolos / Cronicidad': {
-                icon: 'activity',
-                pillActive: 'bg-teal-700 text-white border-teal-700',
-                bar: 'bg-teal-600',
-                softBg: 'bg-teal-50',
-                text: 'text-teal-800',
-                border: 'border-teal-200',
-                headerBg: 'bg-gradient-to-br from-teal-600 to-slate-800'
-            },
-            'Cuidados / Enfermería': {
-                icon: 'heart-pulse',
-                pillActive: 'bg-sky-700 text-white border-sky-700',
-                bar: 'bg-sky-600',
-                softBg: 'bg-sky-50',
-                text: 'text-sky-800',
-                border: 'border-sky-200',
-                headerBg: 'bg-gradient-to-br from-sky-600 to-blue-800'
-            },
-            'Derivación': {
-                icon: 'git-fork',
-                pillActive: 'bg-indigo-700 text-white border-indigo-700',
-                bar: 'bg-indigo-600',
-                softBg: 'bg-indigo-50',
-                text: 'text-indigo-800',
-                border: 'border-indigo-200',
-                headerBg: 'bg-gradient-to-br from-indigo-600 to-slate-800'
-            },
-            'Favoritos': {
-                icon: 'star',
-                pillActive: 'bg-amber-500 text-white border-amber-500',
-                bar: 'bg-amber-500',
-                softBg: 'bg-amber-50',
-                text: 'text-amber-700',
-                border: 'border-amber-200',
-                headerBg: 'bg-gradient-to-br from-amber-500 to-orange-600'
-            }
+    const RESOURCES = [
+      {
+        id: 'algoritmo-pcc',
+        title: 'Algoritmo de seguimiento al paciente crónico complejo (SAS)',
+        category: 'Protocolos / Cronicidad',
+        url: 'https://drive.google.com/file/d/1sNYAK-eYRbyIhBf_l3GAoLsNeAi7QQPh/view?usp=drivesdk',
+        secondaryLabel: '',
+        secondaryUrl: '',
+        tags: ['CCP', 'Telecuidados', 'Telemonitorización', 'Diraya', 'ClicSalud+', 'SAS'],
+        summary: 'Algoritmo de referencia para estratificar y seguir al paciente crónico complejo entre Programa General, Telecuidados y Telemonitorización.',
+        checklist: [
+          'PCC estables (Programa General con VIE + PAP).',
+          'PCC priorizados inestables (IC/EPOC con alta hospitalaria o >=2 urgencias en 10 días -> Telecuidados 3 meses).',
+          'Telemonitorización (kit: tablet, báscula, tensiómetro, pulsioxímetro; requiere 1.ª valoración o SP en últimos 7 días; máx. 3 meses).',
+          'Regla de tiempos al cerrar Telemonitorización (>3 meses vuelve a Programa General; si es inferior reingresa en Telecuidados).',
+          'Derivación / alertas (valorar Trabajadora Social y revisar alertas en Diraya).'
+        ]
+      },
+      {
+        id: 'proceso-pcc',
+        title: 'Proceso de Atención al Paciente Crónico Complejo',
+        category: 'Protocolos / Cronicidad',
+        url: 'https://drive.google.com/file/d/1iN6wPnsEy4KFcb49SfalPTF9gaJIz-9j/view?usp=drivesdk',
+        secondaryLabel: '',
+        secondaryUrl: '',
+        tags: ['PCC', 'Proceso', 'SAS', 'Cronicidad', 'Atención Primaria'],
+        summary: 'Documento marco del Proceso de Atención al Paciente Crónico Complejo del Servicio Andaluz de Salud.',
+        checklist: [
+          'Documento completo del Proceso de Atención al Paciente Crónico Complejo del SAS.'
+        ]
+      },
+      {
+        id: 'registro-scsp-ccp',
+        title: 'Registro en Programa General y Telecuidados (SCSP — CCP)',
+        category: 'Protocolos / Cronicidad',
+        url: 'https://drive.google.com/file/d/1c5t6e54eq-Slav3lESvm4d4XhlssjyWi/view?usp=drivesdk',
+        secondaryLabel: '',
+        secondaryUrl: '',
+        tags: ['CCP', 'VIE', 'PAP', 'Telecuidados', 'SCSP', 'ClicSalud+', 'Diraya'],
+        summary: 'Guía práctica de registro en el Gestor de Programas SCSP para pacientes crónicos complejos estables e inestables.',
+        checklist: [
+          'Subprograma General (VIE/PAP -> Guardar -> Publicar -> HSC con constantes).',
+          'Subprograma Telecuidados (90 días, 1.ª valoración en primeros 7 días).',
+          'Validar siempre con el check verde.',
+          'Soporte Ayuda Digital: 317000.'
+        ]
+      },
+      {
+        id: 'plan-temperaturas-extremas',
+        title: 'Plan de Prevención e Intervención ante Temperaturas Extremas (SAS)',
+        category: 'Protocolos / Cronicidad',
+        url: 'https://drive.google.com/file/d/1hhZ-9NiRyAfu6DiXrF-_NbGiNXsqpJHX/view?usp=drivesdk',
+        secondaryLabel: '',
+        secondaryUrl: '',
+        tags: ['Calor', 'Golpe de calor', 'Vulnerabilidad', 'Salud Responde', 'Enfermería'],
+        summary: 'Protocolo estacional de captación, estratificación de riesgo y actuación ante episodios de calor extremo.',
+        checklist: [
+          'Activación habitual 16 mayo – 30 septiembre.',
+          'Grupos I, II y III (vulnerabilidad extrema: aislamiento total + vivienda sin refrigeración).',
+          'Distinguir agotamiento por calor (<40ºC) de golpe de calor (>40ºC con disfunción del SNC).'
+        ]
+      },
+      {
+        id: 'protocolo-movilizacion',
+        title: 'Protocolo de solicitud de material de apoyo en la movilización (sillas de ruedas y andadores)',
+        category: 'Cuidados / Enfermería',
+        url: 'https://drive.google.com/file/d/1gofzyYCLfjPik2_HggFVrQU5dc8DF2F4/view?usp=drivesdk',
+        secondaryLabel: 'Códigos ortoprotésicos',
+        secondaryUrl: 'https://drive.google.com/file/d/1Nkv4ZIX6gpApjTw0cEty2PYoJQEF4k3u/view?usp=drivesdk',
+        tags: ['Silla de ruedas', 'Andador', 'Barthel', 'Consulta Virtual', 'Rehabilitación', 'Ortoprótesis', 'Diraya'],
+        summary: 'Criterios clínicos, trámite en Diraya y códigos ortoprotésicos para prescribir sillas de ruedas y andadores.',
+        checklist: [
+          'Silla de ruedas (Barthel <=40) y andador (Barthel <=85 y alto riesgo caídas).',
+          'Comprobar stock propio en el centro.',
+          'Hoja de seguimiento enfermera + escala caídas.',
+          'Derivación a Consulta Virtual Medicina Física y Rehabilitación (Hospital General de Málaga).',
+          'Códigos sillas: SRM040C (>130 kg), SRM040A (autopropulsable), SRM010A (no autopropulsable), SRM040A+SRA030C (doble amputado).',
+          'Códigos andadores: EAN010A (sin asiento), EAN010B (con asiento), EAN010C (ruedas giratorias con freno).'
+        ]
+      },
+      {
+        id: 'manejo-picc-portacath',
+        title: 'Manejo de catéteres centrales de inserción periférica (PICC) y Port-a-Cath',
+        category: 'Cuidados / Enfermería',
+        url: 'https://drive.google.com/file/d/1SLrP-6TnHzypcFqvOo7jWeng4iJfl8N_/view?usp=drivesdk',
+        secondaryLabel: '',
+        secondaryUrl: '',
+        tags: ['PICC', 'Port-a-Cath', 'Accesos vasculares', 'Clorhexidina', 'Heparina', 'Enfermería'],
+        summary: 'Procedimiento de asepsia, lavado pulsátil, sellado y mantenimiento de accesos venosos centrales PICC y reservorio.',
+        checklist: [
+          'Antisepsia clorhexidina alcohólica >0,5% (secar 30s).',
+          'PICC: lavado pulsátil PUSH-STOP-PUSH con 10 mL SF 0,9% y sellado presión positiva (SF o heparina 10 U/mL), apósito transparente cada 7 días (gasa cada 48h).',
+          'Port-a-Cath: técnica estéril con mascarilla, sellado heparina 10 U/mL, limpieza mensual si no uso.'
+        ]
+      },
+      {
+        id: 'curas-finde-festivos',
+        title: 'Organización de curas en fines de semana y festivos (SAS)',
+        category: 'Cuidados / Enfermería',
+        url: 'https://drive.google.com/file/d/1JGuOEdYBMbpEEG0jDKnj6l_CyWXeTr5s/view?usp=drivesdk',
+        secondaryLabel: '',
+        secondaryUrl: '',
+        tags: ['Curas', 'Festivos', 'Fin de semana', 'Cruz de Humilladero', 'La Roca', 'Diraya', 'Módulo de Heridas', 'HSC'],
+        summary: 'Circuito de continuidad asistencial para curas no demorables en fin de semana y festivos desde UGC La Roca.',
+        checklist: [
+          'Agenda de referencia para La Roca: Cruz de Humilladero.',
+          '1. Registro obligatorio en Módulo de Heridas.',
+          '2. Cita previa en agenda de Curas fin de semana y festivos.',
+          '3. Crear Episodio Aislado CURAS FINES DE SEMANA Y FESTIVOS.',
+          '4. HSC completa + material + impresión en mano al paciente.'
+        ]
+      },
+      {
+        id: 'derivacion-epa-hcc',
+        title: 'Guía de Derivación a EPA de Heridas Crónicas Complejas (DSMVG)',
+        category: 'Derivación',
+        url: 'https://drive.google.com/file/d/1pkcMAeHw0PI_FJoiPOJ1CHg6UTwx5MxQ/view?usp=drivesdk',
+        secondaryLabel: '',
+        secondaryUrl: '',
+        tags: ['EPA-HCC', 'Heridas crónicas', 'Diraya', 'Norton', 'Barthel', 'Pfeiffer', 'MNA', 'ITB'],
+        summary: 'Requisitos de registro, valoración con escalas y citación en la agenda dispensarizada EPA-HCC.',
+        checklist: [
+          'Registro en Módulo de Heridas (botón rojo).',
+          'Episodio aislado EPA HERIDAS.',
+          'HSC titulada CE DERIVACIÓN EPA HERIDAS (Norton, Barthel, Pfeiffer, MNA, analítica, clínica, social, descripción de lesión + ITB + EVA).',
+          'Citar en agenda dispensarizada EPA Heridas Crónicas Complejas (Cártama-Estación) con centro, nombre y teléfono en observaciones.',
+          'Contestación como INFORME EPA-HCC.'
+        ]
+      },
+      {
+        id: 'derivacion-fisioterapia',
+        title: 'Derivación directa MFyC a Fisioterapia de AP (SAS)',
+        category: 'Derivación',
+        url: 'https://drive.google.com/file/d/1ErybyZ-Yrt9GmJTtW2Uk__UOqrEXTU50/view?usp=drivesdk',
+        secondaryLabel: '',
+        secondaryUrl: '',
+        tags: ['Fisioterapia', 'MFyC', 'Lumbalgia', 'Cervicalgia', 'Hombro doloroso', 'Gonalgia', 'Epicondilitis', 'Fascitis plantar', 'PAERME', 'Diraya'],
+        summary: 'Plazos clínicos y registro en Gestor de Informes para derivación directa desde Medicina de Familia a Fisioterapia.',
+        checklist: [
+          'Lumbalgia/Cervicalgia (4-6 semanas sin mejoría).',
+          'Gonalgia (4 semanas).',
+          'Hombro doloroso, Epicondilitis y Fascitis plantar (2 semanas).',
+          'Sin signos de alarma ni atención previa por mismo proceso en último año.',
+          'Registro en Gestor de Informes -> Enfermedades Reumáticas y Musculoesqueléticas.'
+        ]
+      },
+      {
+        id: 'derivacion-podologia',
+        title: 'Criterios de derivación a Podología — Pie diabético de alto riesgo (SAS)',
+        category: 'Derivación',
+        url: 'https://drive.google.com/file/d/1mGqHvPUrmBikLQSWXDyz4-F2bwCa58sn/view?usp=drivesdk',
+        secondaryLabel: '',
+        secondaryUrl: '',
+        tags: ['Podología', 'Pie diabético', 'EPA', 'ITB', 'DSFQ-UMA', 'Diraya'],
+        summary: 'Circuito de doble paso (AP -> EPA -> Podología) e información mínima obligatoria para pie diabético de alto riesgo.',
+        checklist: [
+          '1. Valoración inicial en AP -> motivo CE - Valoración pie diabético.',
+          '2. Evaluación EPA -> motivo EPA - Citación Podológica (con profesional y teléfono).',
+          'Información mínima: estratificación pie de riesgo, DSFQ-UMA, ITB y descripción localizada de la alteración.'
+        ]
+      },
+      {
+        id: 'grupos-dcno',
+        title: 'Derivación a Grupos de Dolor Crónico no Oncológico (DCNO)',
+        category: 'Derivación',
+        url: 'https://drive.google.com/file/d/1QV0PWYymAIlI7dzP_NHBHvIce9MhlO1H/view?usp=drivesdk',
+        secondaryLabel: '',
+        secondaryUrl: '',
+        tags: ['DCNO', 'Dolor crónico', 'Grupos', 'EuroQol-5D', 'Multidisciplinar'],
+        summary: 'Criterios de inclusión y circuito de derivación al programa grupal multidisciplinar de dolor crónico no oncológico.',
+        checklist: [
+          '9 sesiones semanales de 1,5 h (equipo multidisciplinar).',
+          'Inclusión: mala respuesta previa, peso biopsicosocial y motivación grupal.',
+          'Derivación: visor de consulta Grupo DCNO + hoja valoración inicial en administración + opcional EuroQol-5D.'
+        ]
+      }
+    ];
+
+    const CATEGORIES = ['Todas', 'Protocolos / Cronicidad', 'Cuidados / Enfermería', 'Derivación', 'Favoritos'];
+
+    let state = {
+      selectedCategory: 'Todas',
+      search: '',
+      favorites: new Set()
+    };
+
+    let toastTimer = null;
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(FAVS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) {
+          state.favorites = new Set(parsed);
+        }
+      } catch (e) {
+        state.favorites = new Set();
+      }
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(FAVS_KEY, JSON.stringify([...state.favorites]));
+      } catch (e) {
+        // Silencioso si el almacenamiento está restringido
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function categoryStyle(category) {
+      if (category === 'Protocolos / Cronicidad') {
+        return {
+          badge: 'bg-sky-50 text-sky-800 border-sky-200',
+          bar: 'bg-sky-600'
         };
+      }
+      if (category === 'Cuidados / Enfermería') {
+        return {
+          badge: 'bg-teal-50 text-teal-800 border-teal-200',
+          bar: 'bg-teal-600'
+        };
+      }
+      return {
+        badge: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        bar: 'bg-indigo-600'
+      };
+    }
 
-        const QUICK_LINKS = [
-            {
-                title: 'Andavac',
-                subtitle: 'Vacunación Andalucía',
-                url: 'https://www.andavac.es/',
-                icon: 'syringe',
-                gradient: 'from-teal-600 to-emerald-600'
-            },
-            {
-                title: 'Diraya / Diraya Abierto',
-                subtitle: 'Historia y tutoriales',
-                url: 'https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/profesionales/sistemas-de-informacion/diraya',
-                icon: 'monitor-smartphone',
-                gradient: 'from-sky-600 to-blue-700'
-            },
-            {
-                title: 'ClicSalud+',
-                subtitle: 'Citas y trámites',
-                url: 'https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/clicsalud/',
-                icon: 'calendar-check',
-                gradient: 'from-indigo-600 to-violet-700'
-            },
-            {
-                title: 'Salud Responde / SAS',
-                subtitle: 'Portal oficial SAS',
-                url: 'https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/',
-                icon: 'phone-call',
-                gradient: 'from-slate-700 to-teal-800'
-            }
-        ];
-
-        const DEFAULT_RESOURCES = [
-            {
-                id: 'res-ccp-sas-v1',
-                title: 'Algoritmo de seguimiento al paciente crónico complejo (SAS)',
-                category: 'Protocolos / Cronicidad',
-                version: 'V1 — 31/03/2025',
-                url: 'https://drive.google.com/file/d/1sNYAK-eYRbyIhBf_l3GAoLsNeAi7QQPh/view?usp=drive_link',
-                tags: ['CCP', 'Telecuidados', 'Telemonitorización', 'Diraya', 'ClicSalud+', 'SAS'],
-                steps: [
-                    'PCC Estables: Programa General (Clic Salud Asistencial) con VIE + PAP.',
-                    'PCC Priorizados Inestables (IC y/o EPOC con alta hospitalaria o ≥ 2 urgencias en 10 días): entrada automática a Telecuidados (3 meses; si hay hospitalización se cierra episodio y se abre uno nuevo al alta).',
-                    'Telemonitorización: kit (tablet, báscula, tensiómetro, pulsioxímetro); requiere 1.ª valoración o SP en los últimos 7 días; máximo 3 meses.',
-                    'Regla de tiempos al cerrar Telemonitorización: vuelve a Programa General si la suma en ambos programas supera 3 meses; si es inferior, reingresa en Telecuidados hasta completarlos.',
-                    'Derivación / alertas: valorar Trabajadora Social si hay riesgos sociales; revisar alertas de adherencia y alarmas de constantes fuera de rango en Diraya.'
-                ],
-                favorite: false
-            },
-            {
-                id: 'res-picc-ap',
-                title: 'Manejo y cuidado de catéteres PICC',
-                category: 'Cuidados / Enfermería',
-                version: 'Pendiente de enlazar PDF',
-                url: '',
-                tags: ['PICC', 'Enfermería', 'Cuidados'],
-                steps: [
-                    'Higiene de manos y técnica estéril estricta en curas y manipulación.',
-                    'Comprobar permeabilidad y fijación del dispositivo antes de infundir.',
-                    'Registrar signos de alarma (enrojecimiento, dolor, fiebre, edema) en Diraya.'
-                ],
-                favorite: false
-            },
-            {
-                id: 'res-derivacion-ap',
-                title: 'Circuito de derivación de pacientes',
-                category: 'Derivación',
-                version: 'Pendiente de enlazar PDF',
-                url: '',
-                tags: ['Derivación', 'Atención Primaria', 'Urgencias'],
-                steps: [
-                    'Verificar criterios clínicos y estabilidad del paciente.',
-                    'Documentar motivo de derivación, antecedentes y tratamiento actual.',
-                    'Coordinar el canal adecuado según prioridad y disponibilidad.'
-                ],
-                favorite: false
-            }
-        ];
-
-        let resources = loadResources();
-        let activeCategory = 'Todas';
-        let confirmCallback = null;
-
-        function loadResources() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) {
-                    const initial = structuredClone(DEFAULT_RESOURCES);
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
-                    return initial;
-                }
-                const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) ? parsed : structuredClone(DEFAULT_RESOURCES);
-            } catch (err) {
-                console.error('Error al cargar recursos:', err);
-                return structuredClone(DEFAULT_RESOURCES);
-            }
+    function getFilteredResources() {
+      const q = state.search.trim().toLowerCase();
+      return RESOURCES.filter((item) => {
+        if (state.selectedCategory === 'Favoritos' && !state.favorites.has(item.id)) return false;
+        if (state.selectedCategory !== 'Todas' && state.selectedCategory !== 'Favoritos' && item.category !== state.selectedCategory) {
+          return false;
         }
+        if (!q) return true;
+        const haystack = [
+          item.title,
+          item.category,
+          item.summary,
+          ...item.tags,
+          ...item.checklist
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
 
-        function saveToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(resources));
-            } catch (err) {
-                console.error('Error al guardar en localStorage:', err);
-                showToast('No se pudo guardar en el navegador', 'error');
-            }
+    function renderKPIs() {
+      const total = RESOURCES.length;
+      const protocolos = RESOURCES.filter((r) => r.category === 'Protocolos / Cronicidad').length;
+      const cuidados = RESOURCES.filter((r) => r.category === 'Cuidados / Enfermería').length;
+      const derivacion = RESOURCES.filter((r) => r.category === 'Derivación').length;
+      const favoritos = RESOURCES.filter((r) => state.favorites.has(r.id)).length;
+
+      const items = [
+        { label: 'Total', value: total, filter: 'Todas' },
+        { label: 'Protocolos / Cronicidad', value: protocolos, filter: 'Protocolos / Cronicidad' },
+        { label: 'Cuidados / Enfermería', value: cuidados, filter: 'Cuidados / Enfermería' },
+        { label: 'Derivación', value: derivacion, filter: 'Derivación' },
+        { label: 'Favoritos', value: favoritos, filter: 'Favoritos' }
+      ];
+
+      document.getElementById('kpiGrid').innerHTML = items.map((kpi) => {
+        const active = state.selectedCategory === kpi.filter;
+        return `
+          <button
+            type="button"
+            data-kpi-filter="${escapeHtml(kpi.filter)}"
+            class="text-left rounded-2xl p-4 border transition ${
+              active
+                ? 'bg-white text-slate-900 border-white shadow-lg'
+                : 'bg-white/10 hover:bg-white/15 text-white border-white/15'
+            }"
+          >
+            <div class="text-2xl sm:text-3xl font-extrabold">${kpi.value}</div>
+            <div class="text-xs font-medium mt-1 ${active ? 'text-teal-700' : 'text-sky-100/85'}">${escapeHtml(kpi.label)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPills() {
+      document.getElementById('categoryPills').innerHTML = CATEGORIES.map((cat) => {
+        const active = state.selectedCategory === cat;
+        return `
+          <button
+            type="button"
+            data-category="${escapeHtml(cat)}"
+            class="px-3.5 py-2 rounded-xl text-sm font-medium border transition ${
+              active
+                ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
+                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+            }"
+          >
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderResources() {
+      const filtered = getFilteredResources();
+      const grid = document.getElementById('resourcesGrid');
+      const emptyState = document.getElementById('emptyState');
+      const counter = document.getElementById('resultsCounter');
+
+      counter.textContent = `${filtered.length} de ${RESOURCES.length} recursos`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map((item) => {
+        const style = categoryStyle(item.category);
+        const isFav = state.favorites.has(item.id);
+        const tagsHtml = item.tags.slice(0, 4).map((t) =>
+          `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">${escapeHtml(t)}</span>`
+        ).join('');
+
+        const secondaryBtn = item.secondaryUrl
+          ? `<a href="${escapeHtml(item.secondaryUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition">
+               ${escapeHtml(item.secondaryLabel || 'Complementario')}
+             </a>`
+          : '';
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+            <div class="h-1.5 w-full ${style.bar}"></div>
+            <div class="p-5 space-y-3 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${style.badge}">
+                  ${escapeHtml(item.category)}
+                </span>
+                <button
+                  type="button"
+                  data-action="fav"
+                  data-id="${escapeHtml(item.id)}"
+                  aria-label="${isFav ? 'Quitar de favoritos' : 'Marcar como favorito'}"
+                  title="${isFav ? 'Quitar de favoritos' : 'Marcar como favorito'}"
+                  class="p-1.5 rounded-lg transition ${isFav ? 'text-amber-500 bg-amber-50' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-100'}"
+                >
+                  <svg class="w-5 h-5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <h2 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(item.title)}</h2>
+              <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed">${escapeHtml(item.summary)}</p>
+
+              <div class="flex flex-wrap gap-1.5 pt-1">${tagsHtml}</div>
+            </div>
+
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <a
+                href="${escapeHtml(item.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white transition"
+              >
+                Abrir en Drive
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              ${secondaryBtn}
+              <button
+                type="button"
+                data-action="detail"
+                data-id="${escapeHtml(item.id)}"
+                class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition"
+              >
+                Ver ficha (${item.checklist.length})
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderPills();
+      renderResources();
+    }
+
+    function openDetail(id) {
+      const item = RESOURCES.find((r) => r.id === id);
+      if (!item) return;
+
+      const style = categoryStyle(item.category);
+      const badge = document.getElementById('detailCategory');
+      badge.textContent = item.category;
+      badge.className = `inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border ${style.badge}`;
+
+      document.getElementById('detailTitle').textContent = item.title;
+      document.getElementById('detailSummary').textContent = item.summary;
+
+      document.getElementById('detailTags').innerHTML = item.tags
+        .map((t) => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">${escapeHtml(t)}</span>`)
+        .join('');
+
+      document.getElementById('detailChecklist').innerHTML = item.checklist
+        .map((step, idx) => `
+          <li class="flex items-start gap-2.5 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+            <span class="w-5 h-5 rounded-full bg-teal-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <span>${escapeHtml(step)}</span>
+          </li>
+        `)
+        .join('');
+
+      const links = [
+        `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition">
+          Abrir documento en Google Drive
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>`
+      ];
+      if (item.secondaryUrl) {
+        links.push(
+          `<a href="${escapeHtml(item.secondaryUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-sm font-semibold transition">
+            ${escapeHtml(item.secondaryLabel || 'Documento complementario')}
+          </a>`
+        );
+      }
+      document.getElementById('detailLinks').innerHTML = links.join('');
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetail() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function bindEvents() {
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.search.trim());
+        renderResources();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderResources();
+      });
+
+      document.getElementById('kpiGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-kpi-filter]');
+        if (!btn) return;
+        state.selectedCategory = btn.dataset.kpiFilter;
+        renderAll();
+      });
+
+      document.getElementById('categoryPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-category]');
+        if (!btn) return;
+        state.selectedCategory = btn.dataset.category;
+        renderAll();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.selectedCategory = 'Todas';
+        state.search = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderAll();
+      });
+
+      document.getElementById('resourcesGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        if (action === 'fav') {
+          if (state.favorites.has(id)) {
+            state.favorites.delete(id);
+            showToast('Quitado de tus favoritos.');
+          } else {
+            state.favorites.add(id);
+            showToast('Guardado en tus favoritos.');
+          }
+          saveFavorites();
+          renderAll();
+        } else if (action === 'detail') {
+          openDetail(id);
         }
+      });
 
-        function refreshUI() {
-            updateKPIs();
-            renderQuickLinks();
-            renderCategoryFilters();
-            renderResources();
-            lucide.createIcons();
-        }
+      document.getElementById('closeDetailBtn').addEventListener('click', closeDetail);
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeDetail();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDetail();
+      });
+    }
 
-        function updateKPIs() {
-            document.getElementById('kpiTotal').textContent = resources.length;
-            document.getElementById('kpiProtocols').textContent = resources.filter(r => r.category === 'Protocolos / Cronicidad').length;
-            document.getElementById('kpiCare').textContent = resources.filter(r => r.category === 'Cuidados / Enfermería').length;
-            document.getElementById('kpiDerivation').textContent = resources.filter(r => r.category === 'Derivación').length;
-            document.getElementById('kpiFavs').textContent = resources.filter(r => r.favorite).length;
-        }
-
-        function renderQuickLinks() {
-            const container = document.getElementById('quickLinksContainer');
-            container.innerHTML = QUICK_LINKS.map(link => `
-                <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer"
-                   class="group relative rounded-2xl bg-gradient-to-br ${link.gradient} text-white p-3.5 sm:p-4 shadow-sm hover:shadow-lg hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 overflow-hidden flex flex-col justify-between gap-3">
-                    <div class="absolute -right-3 -bottom-3 opacity-15 pointer-events-none">
-                        <i data-lucide="${escapeHtml(link.icon)}" class="w-16 h-16"></i>
-                    </div>
-                    <div class="flex items-start justify-between relative z-10">
-                        <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-sm border border-white/25 flex items-center justify-center">
-                            <i data-lucide="${escapeHtml(link.icon)}" class="w-5 h-5 text-white"></i>
-                        </div>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-white/70 group-hover:text-white transition"></i>
-                    </div>
-                    <div class="relative z-10">
-                        <h3 class="text-xs sm:text-sm font-bold leading-tight">${escapeHtml(link.title)}</h3>
-                        <p class="text-[11px] text-white/85 mt-0.5 truncate">${escapeHtml(link.subtitle)}</p>
-                    </div>
-                </a>
-            `).join('');
-        }
-
-        function getCategoryCount(cat) {
-            if (cat === 'Todas') return resources.length;
-            if (cat === 'Favoritos') return resources.filter(r => r.favorite).length;
-            return resources.filter(r => r.category === cat).length;
-        }
-
-        function selectCategory(cat) {
-            activeCategory = cat;
-            renderCategoryFilters();
-            renderResources();
-            lucide.createIcons();
-        }
-
-        function renderCategoryFilters() {
-            const container = document.getElementById('categoryFilters');
-            container.innerHTML = Object.keys(CATEGORY_META).map(cat => {
-                const meta = CATEGORY_META[cat];
-                const isActive = activeCategory === cat;
-                const count = getCategoryCount(cat);
-                return `
-                    <button type="button" onclick="selectCategory('${escapeHtml(cat)}')"
-                        class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-2 border transition active:scale-95 ${
-                            isActive
-                                ? `${meta.pillActive} shadow-sm`
-                                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900'
-                        }">
-                        <i data-lucide="${meta.icon}" class="w-3.5 h-3.5 ${isActive && cat === 'Favoritos' ? 'fill-white' : ''}"></i>
-                        <span>${escapeHtml(cat)}</span>
-                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                            isActive ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-500'
-                        }">${count}</span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function renderResources() {
-            const query = document.getElementById('searchInput').value.trim().toLowerCase();
-            document.getElementById('clearSearchBtn').classList.toggle('hidden', query.length === 0);
-
-            const filtered = resources.filter(item => {
-                if (activeCategory === 'Favoritos' && !item.favorite) return false;
-                if (activeCategory !== 'Todas' && activeCategory !== 'Favoritos' && item.category !== activeCategory) return false;
-                if (query) {
-                    const text = [
-                        item.title,
-                        item.category,
-                        item.version,
-                        ...(item.tags || []),
-                        ...(item.steps || [])
-                    ].join(' ').toLowerCase();
-                    return text.includes(query);
-                }
-                return true;
-            });
-
-            const grid = document.getElementById('resourcesGrid');
-            const emptyState = document.getElementById('emptyState');
-            document.getElementById('resultsCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'recurso' : 'recursos'}`;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                grid.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-                lucide.createIcons();
-                return;
-            }
-
-            grid.classList.remove('hidden');
-            emptyState.classList.add('hidden');
-
-            grid.innerHTML = filtered.map(item => {
-                const meta = CATEGORY_META[item.category] || CATEGORY_META['Protocolos / Cronicidad'];
-                const hasUrl = Boolean(item.url && item.url.startsWith('http'));
-                const tagsHtml = (item.tags || []).slice(0, 4).map(t =>
-                    `<span class="text-[10px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">#${escapeHtml(t)}</span>`
-                ).join('');
-                const previewStep = (item.steps && item.steps.length > 0)
-                    ? `<ul class="text-xs text-slate-600 space-y-1 mb-3">
-                        ${item.steps.slice(0, 2).map(s => `<li class="flex items-start gap-1.5 line-clamp-2"><span class="text-teal-600 font-bold">•</span><span class="truncate">${escapeHtml(s)}</span></li>`).join('')}
-                        ${item.steps.length > 2 ? `<li class="text-[11px] font-semibold text-slate-400 pl-3">+${item.steps.length - 2} pasos más...</li>` : ''}
-                       </ul>`
-                    : `<p class="text-xs text-slate-400 italic mb-3">Sin pasos clave definidos.</p>`;
-
-                return `
-                    <article class="animate-card bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all overflow-hidden flex flex-col justify-between">
-                        <div class="h-1.5 w-full ${meta.bar}"></div>
-
-                        <div class="p-4 sm:p-5 flex-1 flex flex-col">
-                            <div class="flex items-start justify-between gap-2 mb-3">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <div class="w-10 h-10 rounded-2xl ${meta.softBg} ${meta.text} border ${meta.border} flex items-center justify-center shrink-0">
-                                        <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <span class="block text-[11px] font-bold ${meta.text} truncate">${escapeHtml(item.category)}</span>
-                                        <span class="inline-flex items-center gap-1 text-[10px] font-semibold ${hasUrl ? 'text-slate-500' : 'text-amber-600'} mt-0.5">
-                                            <i data-lucide="${hasUrl ? 'file-check-2' : 'clock'}" class="w-3 h-3"></i>
-                                            ${escapeHtml(item.version || (hasUrl ? 'Enlace activo' : 'Pendiente de enlazar PDF'))}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <button type="button" onclick="toggleFavorite('${item.id}')" title="${item.favorite ? 'Quitar de favoritos' : 'Añadir a favoritos'}"
-                                    class="p-2 -mr-1.5 -mt-1.5 rounded-xl hover:bg-amber-50 transition active:scale-90 shrink-0">
-                                    <i data-lucide="star" class="w-5 h-5 ${item.favorite ? 'text-amber-400 fill-amber-400' : 'text-slate-300 hover:text-amber-400'}"></i>
-                                </button>
-                            </div>
-
-                            <h3 class="text-base font-extrabold text-slate-900 leading-snug mb-2">${escapeHtml(item.title)}</h3>
-                            ${previewStep}
-
-                            <div class="flex flex-wrap gap-1.5 mt-auto pt-1">
-                                ${tagsHtml}
-                            </div>
-                        </div>
-
-                        <div class="px-4 sm:px-5 py-3 bg-slate-50/90 border-t border-slate-100 space-y-2">
-                            <div class="flex items-center gap-2">
-                                <button type="button" onclick="openPreview('${item.id}')"
-                                    class="flex-1 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-bold px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95">
-                                    <i data-lucide="eye" class="w-3.5 h-3.5 text-teal-600"></i>
-                                    Ver ficha
-                                </button>
-                                ${hasUrl ? `
-                                    <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
-                                       class="flex-1 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
-                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                                        Abrir PDF
-                                    </a>
-                                ` : `
-                                    <span class="flex-1 bg-amber-50 text-amber-700 border border-amber-200/80 text-[11px] font-semibold px-3 py-2 rounded-xl flex items-center justify-center gap-1">
-                                        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                                        PDF pendiente
-                                    </span>
-                                `}
-                            </div>
-                            <div class="flex items-center justify-end gap-1.5 pt-1 border-t border-slate-200/60">
-                                <button type="button" onclick="openFormModal('${item.id}')"
-                                    class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-teal-700 hover:bg-teal-50 px-2.5 py-1.5 rounded-lg transition">
-                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                                    Editar
-                                </button>
-                                <button type="button" onclick="confirmDelete('${item.id}')"
-                                    class="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                    Borrar
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        function toggleFavorite(id) {
-            const item = resources.find(r => r.id === id);
-            if (!item) return;
-            item.favorite = !item.favorite;
-            saveToStorage();
-            refreshUI();
-            showToast(item.favorite ? 'Guardado en favoritos' : 'Quitado de favoritos');
-            const modal = document.getElementById('previewModal');
-            if (!modal.classList.contains('hidden') && modal.dataset.currentId === id) {
-                updateModalFavoriteButton(id);
-            }
-        }
-
-        function openFormModal(id = null) {
-            const form = document.getElementById('resourceForm');
-            form.reset();
-            if (id) {
-                const item = resources.find(r => r.id === id);
-                if (!item) return;
-                document.getElementById('formModalTitle').textContent = 'Editar recurso';
-                document.getElementById('fieldId').value = item.id;
-                document.getElementById('fieldTitle').value = item.title;
-                document.getElementById('fieldCategory').value = item.category;
-                document.getElementById('fieldVersion').value = item.version || '';
-                document.getElementById('fieldUrl').value = item.url || '';
-                document.getElementById('fieldTags').value = (item.tags || []).join(', ');
-                document.getElementById('fieldSteps').value = (item.steps || []).join('\n');
-            } else {
-                document.getElementById('formModalTitle').textContent = 'Añadir nuevo recurso';
-                document.getElementById('fieldId').value = '';
-            }
-            document.getElementById('formModal').classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
-            lucide.createIcons();
-        }
-
-        function closeFormModal() {
-            document.getElementById('formModal').classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
-        }
-
-        function saveResource(event) {
-            event.preventDefault();
-            const id = document.getElementById('fieldId').value.trim();
-            const title = document.getElementById('fieldTitle').value.trim();
-            const category = document.getElementById('fieldCategory').value;
-            const url = document.getElementById('fieldUrl').value.trim();
-            const versionInput = document.getElementById('fieldVersion').value.trim();
-            const version = versionInput || (url ? 'V1' : 'Pendiente de enlazar PDF');
-            const tags = document.getElementById('fieldTags').value
-                .split(',')
-                .map(t => t.trim())
-                .filter(Boolean);
-            const steps = document.getElementById('fieldSteps').value
-                .split('\n')
-                .map(s => s.trim())
-                .filter(Boolean);
-
-            if (id) {
-                const idx = resources.findIndex(r => r.id === id);
-                if (idx !== -1) {
-                    resources[idx] = { ...resources[idx], title, category, version, url, tags, steps };
-                    showToast('Recurso actualizado');
-                }
-            } else {
-                resources.unshift({
-                    id: 'res-' + Date.now(),
-                    title,
-                    category,
-                    version,
-                    url,
-                    tags,
-                    steps,
-                    favorite: false
-                });
-                showToast('Recurso añadido');
-            }
-
-            saveToStorage();
-            closeFormModal();
-            refreshUI();
-        }
-
-        function confirmDelete(id) {
-            const item = resources.find(r => r.id === id);
-            if (!item) return;
-            openConfirmModal(
-                '¿Borrar este recurso?',
-                `Se eliminará "${item.title}" de tu navegador. Puedes recuperar la base inicial con "Restablecer base".`,
-                () => {
-                    resources = resources.filter(r => r.id !== id);
-                    saveToStorage();
-                    refreshUI();
-                    showToast('Recurso eliminado');
-                }
-            );
-        }
-
-        function openResetConfirm() {
-            openConfirmModal(
-                '¿Restablecer la base de datos?',
-                'Se restaurarán los 3 recursos precargados por defecto y se perderán los cambios locales no exportados.',
-                () => {
-                    resources = structuredClone(DEFAULT_RESOURCES);
-                    activeCategory = 'Todas';
-                    document.getElementById('searchInput').value = '';
-                    saveToStorage();
-                    refreshUI();
-                    showToast('Base restablecida');
-                }
-            );
-        }
-
-        function openConfirmModal(title, message, onConfirm) {
-            document.getElementById('confirmTitle').textContent = title;
-            document.getElementById('confirmMessage').textContent = message;
-            confirmCallback = onConfirm;
-            document.getElementById('confirmModal').classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
-            lucide.createIcons();
-        }
-
-        function closeConfirmModal() {
-            document.getElementById('confirmModal').classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
-            confirmCallback = null;
-        }
-
-        document.getElementById('confirmAcceptBtn').addEventListener('click', () => {
-            if (typeof confirmCallback === 'function') confirmCallback();
-            closeConfirmModal();
-        });
-
-        function openPreview(id) {
-            const item = resources.find(r => r.id === id);
-            if (!item) return;
-
-            const meta = CATEGORY_META[item.category] || CATEGORY_META['Protocolos / Cronicidad'];
-            const modal = document.getElementById('previewModal');
-            modal.dataset.currentId = item.id;
-
-            document.getElementById('prevHeaderBg').className = `px-5 pt-5 pb-4 text-white relative shrink-0 ${meta.headerBg}`;
-            document.getElementById('prevCategoryBadge').textContent = item.category;
-            document.getElementById('prevVersionBadge').textContent = item.version || 'Sin versión';
-            document.getElementById('prevTitle').textContent = item.title;
-
-            const stepsWrapper = document.getElementById('prevStepsWrapper');
-            const stepsList = document.getElementById('prevStepsList');
-            if (item.steps && item.steps.length > 0) {
-                stepsWrapper.classList.remove('hidden');
-                stepsList.innerHTML = item.steps.map((s, i) => `
-                    <li class="flex items-start gap-2.5 text-sm text-slate-700">
-                        <span class="w-6 h-6 rounded-full ${meta.softBg} ${meta.text} border ${meta.border} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-                        <span class="leading-relaxed">${escapeHtml(s)}</span>
-                    </li>
-                `).join('');
-            } else {
-                stepsWrapper.classList.add('hidden');
-            }
-
-            document.getElementById('prevTagsContainer').innerHTML = (item.tags || []).map(t =>
-                `<span class="text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-200/70 px-2.5 py-1 rounded-lg">#${escapeHtml(t)}</span>`
-            ).join('');
-
-            const hasUrl = Boolean(item.url && item.url.startsWith('http'));
-            const extLink = document.getElementById('prevExternalLink');
-            const pendingAlert = document.getElementById('prevPendingAlert');
-            const closeSec = document.getElementById('prevCloseSecondary');
-
-            if (hasUrl) {
-                extLink.href = item.url;
-                extLink.classList.remove('hidden');
-                extLink.classList.add('inline-flex');
-                pendingAlert.classList.add('hidden');
-                closeSec.classList.add('hidden');
-            } else {
-                extLink.classList.add('hidden');
-                extLink.classList.remove('inline-flex');
-                pendingAlert.classList.remove('hidden');
-                closeSec.classList.remove('hidden');
-            }
-
-            document.getElementById('prevEditBtn').onclick = () => {
-                closePreview();
-                openFormModal(item.id);
-            };
-
-            updateModalFavoriteButton(item.id);
-            modal.classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
-            lucide.createIcons();
-        }
-
-        function updateModalFavoriteButton(id) {
-            const item = resources.find(r => r.id === id);
-            if (!item) return;
-            const btn = document.getElementById('prevFavBtn');
-            const text = document.getElementById('prevFavText');
-            btn.onclick = () => toggleFavorite(id);
-            if (item.favorite) {
-                btn.className = 'px-3.5 py-2.5 rounded-xl text-xs font-bold border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 transition flex items-center gap-1.5 active:scale-95';
-                text.textContent = 'Favorito';
-            } else {
-                btn.className = 'px-3.5 py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5 active:scale-95';
-                text.textContent = 'Marcar favorito';
-            }
-        }
-
-        function closePreview() {
-            document.getElementById('previewModal').classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
-        }
-
-        function exportJSON() {
-            try {
-                const dataStr = JSON.stringify(resources, null, 2);
-                const blob = new Blob([dataStr], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                const date = new Date().toISOString().slice(0, 10);
-                a.href = url;
-                a.download = `biblioteca-sanitaria-ap-${date}.json`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('Copia JSON exportada');
-            } catch (err) {
-                console.error(err);
-                showToast('Error al exportar JSON', 'error');
-            }
-        }
-
-        function triggerImportJSON() {
-            document.getElementById('importFileInput').click();
-        }
-
-        function handleImportJSON(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (!Array.isArray(parsed)) throw new Error('Formato inválido');
-                    resources = parsed.map((item, idx) => ({
-                        id: item.id || `imp-${Date.now()}-${idx}`,
-                        title: String(item.title || 'Sin título'),
-                        category: CATEGORY_META[item.category] ? item.category : 'Protocolos / Cronicidad',
-                        version: String(item.version || ''),
-                        url: String(item.url || ''),
-                        tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
-                        steps: Array.isArray(item.steps) ? item.steps.map(String) : [],
-                        favorite: Boolean(item.favorite)
-                    }));
-                    saveToStorage();
-                    refreshUI();
-                    showToast(`Importados ${resources.length} recursos`);
-                } catch (err) {
-                    console.error(err);
-                    showToast('Archivo JSON no válido', 'error');
-                } finally {
-                    event.target.value = '';
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        function clearSearch() {
-            document.getElementById('searchInput').value = '';
-            renderResources();
-        }
-
-        function resetFilters() {
-            activeCategory = 'Todas';
-            document.getElementById('searchInput').value = '';
-            refreshUI();
-        }
-
-        let toastTimer = null;
-        function showToast(msg, type = 'success') {
-            const toast = document.getElementById('toast');
-            const icon = document.getElementById('toastIcon');
-            document.getElementById('toastMsg').textContent = msg;
-            icon.setAttribute('data-lucide', type === 'error' ? 'alert-circle' : 'check-circle-2');
-            icon.className = `w-4 h-4 ${type === 'error' ? 'text-rose-400' : 'text-emerald-400'}`;
-            lucide.createIcons();
-            toast.classList.remove('opacity-0', 'pointer-events-none');
-            toast.classList.add('opacity-100');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0', 'pointer-events-none');
-            }, 2400);
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        // Cerrar modales con Escape o clic en el fondo
-        ['formModal', 'previewModal', 'confirmModal'].forEach(id => {
-            document.getElementById(id).addEventListener('click', (e) => {
-                if (e.target.id === id) {
-                    if (id === 'formModal') closeFormModal();
-                    if (id === 'previewModal') closePreview();
-                    if (id === 'confirmModal') closeConfirmModal();
-                }
-            });
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeFormModal();
-                closePreview();
-                closeConfirmModal();
-            }
-        });
-
-        document.addEventListener('DOMContentLoaded', refreshUI);
-    </script>
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFavorites();
+      bindEvents();
+      renderAll();
+    });
+  </script>
 </body>
 </html>
